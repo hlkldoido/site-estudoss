@@ -1,0 +1,21 @@
+{
+  "name": "green-code-netlify",
+  "version": "1.1.0",
+  "private": true,
+  "description": "GREEN CODE - Netlify Functions + PostgreSQL",
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
+  "engines": {
+    "node": ">=20.12.2"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "serverless-http": "^3.2.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^26.0.0"
+  }
+}

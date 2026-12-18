@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d16">
+  <title>GREEN CODE — sua jornada dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">G<span>_</span></span><span>GREEN<span class="brand-light">CODE</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav active" href="#inicio">◈ <span>Visão geral</span></a>
+    <a class="nav" href="#metas">◎ <span>Minhas metas</span></a>
+    <a class="nav" href="#semana">▦ <span>Calendário</span></a>
+    <a class="nav" href="#projetos">⌘ <span>Projetos</span></a>
+    <a class="nav" href="#chara">✳ <span>Chara AI</span></a>
+    <div class="sidebar-bottom"><div class="pixel-heart">♥</div><small>DETERMINAÇÃO<br><b>LV. 01 — DEV IN TRAINING</b></small></div>
+  </aside>
+
+  <main id="inicio">
+    <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> DASHBOARD</div><div class="top-right"><span class="live-dot"></span> PROGRESSO SALVO AUTOMATICAMENTE <span class="avatar-mini">H</span></div></header>
+    <section class="welcome">
+      <div><div class="eyebrow"><span class="live-dot"></span> SUA JORNADA COMEÇA AQUI</div>
+        <h1>Pequenos passos.<br><em>Grandes builds.</em></h1>
+        <p>Seu espaço para aprender, construir e evoluir como programador.</p>
+      </div>
+      <div class="welcome-chara"><div class="chara-sprite">✦</div><div><b id="welcome-line">Hmph. Até que enfim apareceu.</b><small>— CHARA, sua companheira de código</small></div></div>
+      <div class="watermark">GC</div>
+    </section>
+
+    <section id="metas" class="section">
+      <div class="section-head"><div><div class="eyebrow">01 / SKILL TREE</div><h2>Nossas metas<span class="green-dot">.</span></h2><p>Quatro habilidades para desbloquear seu próximo nível.</p></div><span class="section-tag">OBJETIVOS PRINCIPAIS</span></div>
+      <div id="goals-grid" class="goals-grid"></div>
+    </section>
+
+    <section id="semana" class="section">
+      <div class="section-head"><div><div class="eyebrow">02 / DAILY QUESTS</div><h2>Nossa semana<span class="green-dot">.</span></h2><p>Consistência é construída um dia de cada vez.</p></div><span id="week-label" class="section-tag"></span></div>
+      <div id="week-grid" class="week-grid"></div>
+    </section>
+
+    <section id="mes" class="section">
+      <div class="section-head"><div><div class="eyebrow">03 / ACTIVITY LOG</div><h2>Calendário mensal<span class="green-dot">.</span></h2><p>Seu histórico de determinação, dia após dia.</p></div>
+        <div class="month-nav"><button id="prev-month" aria-label="Mês anterior">←</button><b id="month-label"></b><button id="next-month" aria-label="Próximo mês">→</button></div>
+      </div>
+      <div class="calendar-card"><div class="calendar-legend"><span><i class="legend studied"></i> Estudou</span><span><i class="legend missed"></i> Não estudou</span><span><i class="legend empty"></i> Sem registro</span></div><div class="calendar-grid" id="calendar-grid"></div></div>
+      <div class="month-stats" id="month-stats"></div>
+    </section>
+
+    <section id="stats" class="section">
+      <div class="section-head"><div><div class="eyebrow">04 / PLAYER STATS</div><h2>Seu progresso<span class="green-dot">.</span></h2><p>Dados reais dos registros que você adicionou.</p></div></div>
+      <div id="stats-grid" class="stats-grid"></div>
+      <div class="chart-card"><div class="chart-title"><div><b>Atividade recente</b><small>Minutos de estudo por dia · últimos 7 dias</small></div><span class="chart-unit">MIN / DIA</span></div><div id="activity-chart" class="bar-chart"></div></div>
+    </section>
+
+    <section id="projetos" class="section">
+      <div class="section-head"><div><div class="eyebrow">05 / BUILD & CREATE</div><h2>Meus projetos<span class="green-dot">.</span></h2><p>Transforme conhecimento em coisas que funcionam.</p></div><button class="primary-btn" id="new-project">＋ NOVO PROJETO</button></div>
+      <div id="projects-list" class="projects-list"></div>
+    </section>
+
+    <section id="chara" class="section chara-section">
+      <div class="section-head"><div><div class="eyebrow">06 / YOUR COMPANION</div><h2>Chara<span class="green-dot">.</span></h2><p>Ela está de olho na sua evolução. Não decepcione.</p></div><span class="section-tag">DETERMINAÇÃO DETECTADA</span></div>
+      <div class="chara-panel"><div class="chara-portrait"><div class="portrait-glow"></div><div class="portrait-symbol">✦</div><span>CHARA</span><small>LV. ??? · CODE COMPANION</small></div>
+        <div class="chara-chat"><div class="chat-top"><span class="live-dot"></span> CHARA // ONLINE <span class="chat-time" id="chat-time"></span></div><div class="speech" id="chara-message">Hmph! Vamos ver se você tem determinação suficiente para aprender a programar.</div><div class="chara-context" id="chara-context">Estou acompanhando seus registros.</div><div class="chat-actions"><button class="ghost-btn" id="chara-talk">FALAR COM CHARA ↗</button><span>ELA LEMBRA DO SEU PROGRESSO.</span></div></div></div>
+    </section>
+    <footer>GREEN CODE <span>·</span> BUILT WITH DETERMINATION <span class="footer-heart">♥</span></footer>
+  </main>
+
+  <dialog id="day-dialog" class="modal">
+    <form id="day-form" method="dialog"><div class="modal-head"><div><div class="eyebrow">DAILY LOG</div><h3 id="day-title">Registrar dia</h3></div><button type="button" class="close-btn" data-close="day-dialog">×</button></div>
+      <input type="hidden" id="day-date">
+      <label class="field-label">Você estudou ou programou?</label><div class="choice-row"><label class="choice"><input type="radio" name="studied" value="yes" checked><span>✓ Sim, estudei</span></label><label class="choice"><input type="radio" name="studied" value="no"><span>— Não estudei</span></label></div>
+      <label class="field-label" for="day-language">Linguagem estudada</label><select id="day-language"><option value="">Selecione...</option><option>JavaScript</option><option>Python</option><option>HTML</option><option>CSS</option><option>Outra</option></select>
+      <label class="field-label" for="day-minutes">Tempo dedicado (minutos)</label><input id="day-minutes" type="number" min="0" max="1440" value="60">
+      <label class="field-label" for="day-notes">O que você fez?</label><textarea id="day-notes" rows="3" placeholder="Ex.: aprendi funções, fiz um formulário..."></textarea>
+      <div class="modal-actions"><button type="button" class="danger-link" id="delete-day">Excluir registro</button><button class="primary-btn" type="submit">SALVAR REGISTRO</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" class="modal project-modal">
+    <form id="project-form" method="dialog"><div class="modal-head"><div><div class="eyebrow">PROJECT BUILDER</div><h3 id="project-title">Adicionar projeto</h3></div><button type="button" class="close-btn" data-close="project-dialog">×</button></div>
+      <input type="hidden" id="project-id">
+      <label class="field-label" for="project-name">Nome do projeto</label><input id="project-name" required maxlength="100" placeholder="Ex.: Minha primeira To-do list">
+      <label class="field-label" for="project-description">Descrição</label><textarea id="project-description" rows="2" placeholder="O que ele faz?"></textarea>
+      <div class="two-fields"><div><label class="field-label" for="project-language">Linguagem</label><select id="project-language"><option>JavaScript</option><option>Python</option><option>HTML/CSS</option><option>Outro</option></select></div><div><label class="field-label" for="project-status">Status</label><select id="project-status"><option>Em andamento</option><option>Concluído</option><option>Pausado</option></select></div></div>
+      <label class="field-label" for="project-github">Link do GitHub</label><input id="project-github" type="url" placeholder="https://github.com/...">
+      <label class="field-label" for="project-code">Código para avaliação (opcional)</label><textarea id="project-code" rows="7" placeholder="Cole aqui os trechos principais do seu código..."></textarea>
+      <div class="modal-actions"><span class="form-note">Seus dados ficam no banco local do servidor.</span><button class="primary-btn" type="submit">SALVAR PROJETO</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="evaluation-dialog" class="modal evaluation-modal"><div class="modal-head"><div><div class="eyebrow">AI CODE REVIEW</div><h3>Avaliação do projeto</h3></div><button class="close-btn" data-close="evaluation-dialog">×</button></div><div id="evaluation-content" class="evaluation-content">Analisando...</div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
